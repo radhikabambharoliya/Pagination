@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pagination</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+    }
+
+    /* Form Container Styling */
+    .form-box {
+        margin: 20px 0;
+        padding: 20px;
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        max-width: 600px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .form-box label {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-box input[type="number"] {
+        width: 250px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .form-box input[type="number"]:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 3px rgba(0,123,255,0.5);
+    }
+
+    .form-box button {
+        padding: 8px 18px;
+        background: #007bff;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 16px;
+        margin-left: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .form-box button:hover {
+        background: #0056b3;
+    }
+
+    /* Output Title */
+    h3 {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #333;
+    }
+    .pagination-container {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+    }
+
+    .page-btn {
+        padding: 6px 14px;
+        border-radius: 4px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border: 1px solid #007bff;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .page-btn:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    .page-btn.disabled {
+        background-color: #cccccc;
+        border-color: #cccccc;
+        pointer-events: none;
+        color: #666;
+    }
+
+    .page-info {
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Pagination</h1>
+
+<div class="form-box">
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Enter Number:</label>
+
+        <input type="number" name="number_input" placeholder="Enter a number..." required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+
+
+<hr>
+
+<h3>Items:</h3>
+
+<ul>
+    {% for item in ServiceDatafinal %}
+        <li>{{ item }}</li>
+    {% empty %}
+        <li>No items to show</li>
+    {% endfor %}
+</ul>
+
+<div class="pagination-container">
+
+    {% if ServiceDatafinal.has_previous %}
+        <a class="page-btn" 
+           href="?page={{ ServiceDatafinal.previous_page_number }}&num={{ num }}">
+            Previous
+        </a>
+    {% else %}
+        <span class="page-btn disabled">Previous</span>
+    {% endif %}
+
+    <span class="page-info">
+        {{ ServiceDatafinal.number }} / {{ ServiceDatafinal.paginator.num_pages }}
+    </span>
+
+    {% if ServiceDatafinal.has_next %}
+        <a class="page-btn" 
+           href="?page={{ ServiceDatafinal.next_page_number }}&num={{ num }}">
+            Next
+        </a>
+    {% else %}
+        <span class="page-btn disabled">Next</span>
+    {% endif %}
+
+</div>
+
+
+</body>
+</html>
